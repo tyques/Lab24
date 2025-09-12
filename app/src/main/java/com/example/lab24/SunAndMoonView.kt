@@ -109,29 +109,28 @@ class SunAndMoonView
         val sunX = orbitCenterX + orbitRadius * cos(orbitAngle).toFloat()
         val sunY = orbitCenterY + orbitRadius * sin(orbitAngle).toFloat()
 
-            val transformedPath = Path()
-            matrix.reset()
-            matrix.postRotate((tick % 360).toFloat(), 0f, 0f)
-            matrix.postTranslate(sunX, sunY)
-            sunPath.transform(matrix, transformedPath)
+        val transformedPath = Path()
+        matrix.reset()
+        matrix.postRotate((tick % 360).toFloat(), 0f, 0f)
+        matrix.postTranslate(sunX, sunY)
+        sunPath.transform(matrix, transformedPath)
 
-            val sunPaint = Paint().apply {
-                color = Color.argb(255, 255, 255, 0)
-                style = Paint.Style.FILL
-                isAntiAlias = true
-            }
+        val sunPaint = Paint().apply {
+            color = Color.argb(255, 255, 255, 0)
+            style = Paint.Style.FILL
+            isAntiAlias = true
+        }
 
-            val outlinePaint = Paint().apply {
-                color = Color.argb(255, 200, 150, 0)
-                style = Paint.Style.STROKE
-                strokeWidth = 3f
-                isAntiAlias = true
-            }
+        val outlinePaint = Paint().apply {
+            color = Color.argb(255, 200, 150, 0)
+            style = Paint.Style.STROKE
+            strokeWidth = 3f
+            isAntiAlias = true
+        }
 
-            canvas.drawPath(transformedPath, sunPaint)
-            canvas.drawPath(transformedPath, outlinePaint)
+        canvas.drawPath(transformedPath, sunPaint)
+        canvas.drawPath(transformedPath, outlinePaint)
     }
-
 
 
     private fun drawAnimatedMoon(tick: Int, canvas: Canvas) {
@@ -142,39 +141,38 @@ class SunAndMoonView
         val orbitCenterY = height * 0.9f
         val orbitRadius = width * 0.6f
 
-
         val orbitAngle = ((tick + 180) % 360) * 2 * PI / 360
         val moonX = orbitCenterX + orbitRadius * cos(orbitAngle).toFloat()
         val moonY = orbitCenterY + orbitRadius * sin(orbitAngle).toFloat()
 
-            val transformedPath = Path()
-            matrix.reset()
+        val transformedPath = Path()
+        matrix.reset()
 
-            val centerDirection = atan2(
-                (orbitCenterY - moonY).toDouble(),
-                (orbitCenterX - moonX).toDouble()
-            )
-            val rotationAngle = Math.toDegrees(centerDirection).toFloat() - 90f
+        val centerDirection = atan2(
+            (orbitCenterY - moonY).toDouble(),
+            (orbitCenterX - moonX).toDouble()
+        )
+        val rotationAngle = Math.toDegrees(centerDirection).toFloat() - 90f
 
-            matrix.postRotate(rotationAngle, 0f, 0f)
-            matrix.postTranslate(moonX, moonY)
-            moonPath.transform(matrix, transformedPath)
+        matrix.postRotate(rotationAngle, 0f, 0f)
+        matrix.postTranslate(moonX, moonY)
+        moonPath.transform(matrix, transformedPath)
 
-            val moonPaint = Paint().apply {
-                color = Color.argb(255, 220, 220, 220)
-                style = Paint.Style.FILL
-                isAntiAlias = true
-            }
+        val moonPaint = Paint().apply {
+            color = Color.argb(255, 220, 220, 220)
+            style = Paint.Style.FILL
+            isAntiAlias = true
+        }
 
-            val outlinePaint = Paint().apply {
-                color = Color.argb(200, 150, 150, 150)
-                style = Paint.Style.STROKE
-                strokeWidth = 2f
-                isAntiAlias = true
-            }
+        val outlinePaint = Paint().apply {
+            color = Color.argb(200, 150, 150, 150)
+            style = Paint.Style.STROKE
+            strokeWidth = 2f
+            isAntiAlias = true
+        }
 
-            canvas.drawPath(transformedPath, moonPaint)
-            canvas.drawPath(transformedPath, outlinePaint)
+        canvas.drawPath(transformedPath, moonPaint)
+        canvas.drawPath(transformedPath, outlinePaint)
     }
 
     private fun getBackgroundColor(tick: Int): Int {
@@ -185,15 +183,12 @@ class SunAndMoonView
         val sunsetColor = Color.rgb(231, 167, 17)
 
 
-
-
         return when (currentTick) {
             // From Midnight (tick 90) to Sunrise (tick 180) -> Black to Orange
             in 90..179 -> {
                 val fraction = (currentTick - 90) / 90f
                 interpolateColor(nightColor, dayColor, fraction)
             }
-            // From Sunrise (tick 180) to Noon (tick 270) -> Orange to Light Blue
             in 180..269 -> {
                 dayColor
             }
@@ -203,7 +198,7 @@ class SunAndMoonView
                 interpolateColor(dayColor, sunsetColor, fraction)
             }
             // From Sunset (tick 0) to Midnight (tick 89) -> Orange to Black
-            else -> { // covers 0..89
+            else -> {
                 val fraction = currentTick / 90f
                 interpolateColor(sunsetColor, nightColor, fraction)
             }
